@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת איתור ותקשורת מתקדמת</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 מערכת איתור ותקשורת מתקדמת</h1>
+            <p class="subtitle">מערכת בקרה ותקשורת בזמן אמת</p>
+        </header>
+
+        <!-- מסך התחברות -->
+        <div id="loginScreen" class="screen active">
+            <div class="card">
+                <h2>התחברות למערכת</h2>
+                <input type="text" id="username" placeholder="שם משתמש">
+                <button onclick="login()">התחבר</button>
+            </div>
+        </div>
+
+        <!-- מסך ראשי -->
+        <div id="mainScreen" class="screen">
+            <div class="dashboard">
+                <!-- מידע מיקום -->
+                <section class="panel location-panel">
+                    <h3>📍 מיקום נוכחי</h3>
+                    <div id="locationInfo">
+                        <p id="coordinates">ממתין לאישור מיקום...</p>
+                        <p id="address">-</p>
+                        <p id="accuracy">-</p>
+                    </div>
+                    <button onclick="getLocation()" class="btn-primary">🔄 רענן מיקום</button>
+                    <button onclick="startTracking()" class="btn-secondary">▶️ התחל מעקב רציף</button>
+                    <button onclick="stopTracking()" class="btn-danger">⏹️ עצור מעקב</button>
+                </section>
+
+                <!-- מפה -->
+                <section class="panel map-panel">
+                    <h3>🗺️ מפה</h3>
+                    <div id="map"></div>
+                </section>
+
+                <!-- חישוב מרחק וניווט -->
+                <section class="panel navigation-panel">
+                    <h3>🧭 חישוב מרחק וניווט</h3>
+                    <div class="nav-inputs">
+                        <input type="text" id="destination" placeholder="כתובת יעד או קואורדינטות">
+                        <select id="transportMode">
+                            <option value="walking">🚶 הליכה ברגל</option>
+                            <option value="driving">🚗 רכב פרטי</option>
+                            <option value="transit">🚌 תחבורה ציבורית</option>
+                            <option value="bicycling">🚴 אופניים</option>
+                        </select>
+                        <button onclick="calculateRoute()" class="btn-primary">חשב מסלול</button>
+                    </div>
+                    <div id="routeInfo" class="route-info">
+                        <p id="distance">מרחק: -</p>
+                        <p id="duration">זמן משוער: -</p>
+                        <p id="instructions">הוראות ניווט: -</p>
+                    </div>
+                </section>
+
+                <!-- תקשורת קולית -->
+                <section class="panel communication-panel">
+                    <h3>🎤 תקשורת קולית</h3>
+                    <div class="voice-controls">
+                        <button onclick="startVoiceChat()" class="btn-success">📞 התחל שיחה</button>
+                        <button onclick="endVoiceChat()" class="btn-danger">📴 נתק שיחה</button>
+                        <button onclick="toggleMute()" class="btn-warning">🔇 השתק</button>
+                    </div>
+                    <div id="callStatus" class="call-status">לא בשיחה</div>
+                    <div id="participants" class="participants"></div>
+                </section>
+
+                <!-- תמלול שיחה -->
+                <section class="panel transcript-panel">
+                    <h3>📝 תמלול שיחה</h3>
+                    <div id="transcript" class="transcript"></div>
+                    <button onclick="toggleSpeechRecognition()" class="btn-secondary">🎙️ הפעל תמלול</button>
+                    <button onclick="clearTranscript()" class="btn-warning">🗑️ נקה תמלול</button>
+                </section>
+
+                <!-- היסטוריית מיקומים -->
+                <section class="panel history-panel">
+                    <h3>📊 היסטוריית מיקומים</h3>
+                    <div id="locationHistory" class="history-list"></div>
+                    <button onclick="exportHistory()" class="btn-secondary">💾 ייצא היסטוריה</button>
+                </section>
+            </div>
+        </div>
+
+        <!-- התראות -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
